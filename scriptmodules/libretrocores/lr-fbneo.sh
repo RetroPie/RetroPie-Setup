@@ -65,6 +65,8 @@ function configure_lr-fbneo() {
     addEmulator 0 "$md_id-gg" "gamegear" "$md_inst/fbneo_libretro.so --subsystem gg"
     addEmulator 0 "$md_id-sms" "mastersystem" "$md_inst/fbneo_libretro.so --subsystem sms"
     addEmulator 0 "$md_id-md" "megadrive" "$md_inst/fbneo_libretro.so --subsystem md"
+    addEmulator 0 "$md_id-segacd" "segacd" "$md_inst/fbneo_libretro.so --subsystem segacd"
+    addEmulator 0 "$md_id-s32x" "sega32x" "$md_inst/fbneo_libretro.so --subsystem s32x"
     addEmulator 0 "$md_id-sg1k" "sg-1000" "$md_inst/fbneo_libretro.so --subsystem sg1k"
     addEmulator 0 "$md_id-cv" "coleco" "$md_inst/fbneo_libretro.so --subsystem cv"
     addEmulator 0 "$md_id-msx" "msx" "$md_inst/fbneo_libretro.so --subsystem msx"
@@ -76,6 +78,7 @@ function configure_lr-fbneo() {
     addEmulator 0 "$md_id-chf" "channelf" "$md_inst/fbneo_libretro.so --subsystem chf"
     addEmulator 0 "$md_id-snes" "snes" "$md_inst/fbneo_libretro.so --subsystem snes"
     addEmulator 0 "$md_id-gba" "gba" "$md_inst/fbneo_libretro.so --subsystem gba"
+    addEmulator 0 "$md_id-a26" "atari2600" "$md_inst/fbneo_libretro.so --subsystem a26"
 
     local systems=(
         "arcade"
@@ -85,6 +88,8 @@ function configure_lr-fbneo() {
         "gamegear"
         "mastersystem"
         "megadrive"
+        "segacd"
+        "sega32x"
         "sg-1000"
         "coleco"
         "msx"
@@ -96,6 +101,7 @@ function configure_lr-fbneo() {
         "channelf"
         "snes"
         "gba"
+        "atari2600"
     )
 
     local system
@@ -119,6 +125,8 @@ function configure_lr-fbneo() {
     mkUserDir "$biosdir/fbneo/ips"
     mkUserDir "$biosdir/fbneo/romdata"
     mkUserDir "$biosdir/fbneo/snesmsu1"
+    mkUserDir "$biosdir/fbneo/ost"
+    mkUserDir "$biosdir/fbneo/artwork"
 
     # copy hiscore.dat
     cp "$md_inst/metadata/hiscore.dat" "$biosdir/fbneo/"
