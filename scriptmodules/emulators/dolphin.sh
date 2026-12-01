@@ -58,11 +58,10 @@ function sources_dolphin() {
 }
 
 function build_dolphin() {
-    mkdir build
+    rm -fr build && mkdir build
     cd build
     # use the bundled 'speexdsp' libs, distro versions before 1.2.1 trigger a 'cmake' error
-    cmake .. -DBUNDLE_SPEEX=ON -DENABLE_AUTOUPDATE=OFF -DENABLE_ANALYTICS=OFF  -DUSE_DISCORD_PRESENCE=OFF -DCMAKE_INSTALL_PREFIX="$md_inst"
-    make clean
+    cmake .. -DUSE_SYSTEM_FMT=OFF -DUSE_MGBA=OFF -DENABLE-TESTS=OFF -DBUNDLE_SPEEX=ON -DENABLE_AUTOUPDATE=OFF -DENABLE_ANALYTICS=OFF  -DUSE_DISCORD_PRESENCE=OFF -DCMAKE_INSTALL_PREFIX="$md_inst"
     make
     md_ret_require="$md_build/build/Binaries/dolphin-emu"
 }
