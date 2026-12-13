@@ -45,10 +45,9 @@ function _get_commit_openmsx() {
 }
 
 function depends_openmsx() {
-    local depends
+    local depends=(libsdl2-dev libsdl2-ttf-dev libao-dev libogg-dev libtheora-dev libxml2-dev libvorbis-dev tcl-dev libasound2-dev libfreetype6-dev)
     local version="$(_get_version_openmsx)"
 
-    depends=(libsdl2-dev libsdl2-ttf-dev libao-dev libogg-dev libtheora-dev libxml2-dev libvorbis-dev tcl-dev libasound2-dev libfreetype6-dev)
     if [[ $version -ge 20 ]] || isPlatform "x11" ; then
         depends+=(libglew-dev)
     fi
