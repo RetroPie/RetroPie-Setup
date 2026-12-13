@@ -18,18 +18,16 @@ rp_module_section="opt"
 rp_module_flags="!:\$__gcc_version:-lt:8"
 
 function _get_version_openmsx() {
-    local version="22"
-
     # RELEASE_22_0 requires g++-13 (Debian Trixie/13)
-    [[ "$__gcc_version" -lt 13 ]] && version="19"
-    # RELEASE_19_0 & RELEASE_19_1 require g++-10 (Debian Bullseye/11)
-    # RELEASE_20_0 requires g++-11
-    # RELEASE_21_0 requires g++-12 (Debian Bookworm/12)
     # v20.0 introduces a breaking change in joystick mapping
     # this was resolved in v22, and requires updated tcl scripts
-    [[ "$__gcc_version" -lt 10 ]] && version="17"
+    local version="22"
+
+    # RELEASE_19_0 & RELEASE_19_1 require g++-10 (Debian Bullseye/11)
+    [[ "$__gcc_version" -lt 13 ]] && version="19"
+
     # RELEASE_17_0 requires C++17 / g++-8 (Debian Buster/10 / Ubuntu 20.04)
-    # RELEASE_18_0 requires C++20 / g++-9
+    [[ "$__gcc_version" -lt 10 ]] && version="17"
 
     echo "$version"
 }
@@ -50,11 +48,12 @@ function depends_openmsx() {
     local depends
     local version="$(_get_version_openmsx)"
 
-    if [[ "$version" -lt 20 ]]; then
-        depends=(libsdl2-dev libsdl2-ttf-dev libao-dev libogg-dev libtheora-dev libxml2-dev libvorbis-dev tcl-dev libasound2-dev libfreetype6-dev)
-        isPlatform "x11" && depends+=(libglew-dev)
-    else
-        depends=(libsdl2-dev libsdl2-ttf-dev libao-dev libogg-dev libtheora-dev libxml2-dev libvorbis-dev tcl-dev libasound2-dev libfreetype6-dev libpng-dev libglew-dev)
+    depends=(libsdl2-dev libsdl2-ttf-dev libao-dev libogg-dev libtheora-dev libxml2-dev libvorbis-dev tcl-dev libasound2-dev libfreetype6-dev)
+    if [[ $version -ge 20 ]] || isPlatform "x11" ; then
+        depends+=(libglew-dev)
+    fi
+    if [[ $version -ge 20 ]]; then
+        depends+=(libpng-dev)
     fi
 
     getDepends "${depends[@]}"
