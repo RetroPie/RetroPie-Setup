@@ -31,7 +31,6 @@ function build_lr-fbneo() {
     local params=()
     isPlatform "arm" && params+=(USE_CYCLONE=1)
     isPlatform "neon" && params+=(HAVE_NEON=1)
-    isPlatform "x86" && isPlatform "64bit" && params+=(USE_X64_DRC=1)
     make clean
     make "${params[@]}"
     md_ret_require="$md_build/src/burner/libretro/fbneo_libretro.so"
@@ -79,6 +78,7 @@ function configure_lr-fbneo() {
     addEmulator 0 "$md_id-snes" "snes" "$md_inst/fbneo_libretro.so --subsystem snes"
     addEmulator 0 "$md_id-gba" "gba" "$md_inst/fbneo_libretro.so --subsystem gba"
     addEmulator 0 "$md_id-a26" "atari2600" "$md_inst/fbneo_libretro.so --subsystem a26"
+    addEmulator 0 "$md_id-psx" "psx" "$md_inst/fbneo_libretro.so --subsystem psx"
 
     local systems=(
         "arcade"
@@ -102,6 +102,7 @@ function configure_lr-fbneo() {
         "snes"
         "gba"
         "atari2600"
+        "psx"
     )
 
     local system
