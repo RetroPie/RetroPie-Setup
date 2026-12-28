@@ -1,5 +1,5 @@
 diff --git a/src/client/input/sdl2.c b/src/client/input/sdl2.c
-index c280a4f4..678fd7f1 100644
+index b2c68474..f9156031 100644
 --- a/src/client/input/sdl2.c
 +++ b/src/client/input/sdl2.c
 @@ -96,6 +96,8 @@ static float mouse_x, mouse_y;
@@ -11,7 +11,7 @@ index c280a4f4..678fd7f1 100644
  // The last time input events were processed.
  // Used throughout the client.
  int sys_frame_time;
-@@ -851,6 +853,7 @@ IN_Update(void)
+@@ -852,6 +854,7 @@ IN_Update(void)
  	static qboolean left_trigger = false;
  	static qboolean right_trigger = false;
  	static qboolean left_stick[4] = {false, false, false, false};   // left, right, up, down virtual keys
@@ -19,7 +19,7 @@ index c280a4f4..678fd7f1 100644
  
  	static int consoleKeyCode = 0;
  
-@@ -1049,9 +1052,24 @@ IN_Update(void)
+@@ -1059,9 +1062,24 @@ IN_Update(void)
  			case SDL_CONTROLLERBUTTONDOWN:
  			{
  				unsigned char btn = event.cbutton.button;
@@ -46,15 +46,15 @@ index c280a4f4..678fd7f1 100644
  				break;
  			}
  
-@@ -2754,6 +2772,7 @@ IN_Controller_Init(qboolean notify_user)
+@@ -2779,6 +2797,7 @@ IN_Controller_Init(qboolean notify_user)
+ 			}
  
- 			show_gamepad = true;
- 			Com_Printf("Enabled as Game Controller, settings:\n%s\n", SDL_GameControllerMapping(controller));
+ 			Com_DPrintf("SDL mapping: %s\n", SDL_GameControllerMapping(controller));
 +			hotkey_back = ( !strstr(SDL_GameControllerMapping(controller), "guide:") );
- 			IN_Gyro_and_LED_Enabling();
- 
  			joystick_haptic = SDL_HapticOpenFromJoystick(SDL_GameControllerGetJoystick(controller));
-@@ -2965,6 +2984,7 @@ IN_Controller_Shutdown(qboolean notify_user)
+ 			IN_Haptic_Prepare();
+ 			IN_Gyro_and_LED_Enabling();
+@@ -2977,6 +2996,7 @@ IN_Controller_Shutdown(qboolean notify_user)
  	show_gamepad = show_gyro = show_haptic = gyro_active = gyro_enabled = false;
  	joystick_left_x = joystick_left_y = joystick_right_x = joystick_right_y = 0;
  	joy_active_layout = LAYOUT_NONE;
